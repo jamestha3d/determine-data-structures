@@ -18,17 +18,18 @@ def identify_data_structure(traces: list[tuple[str, int]]):
 			tmp.append(number) #[5, 10]
 
 		if action == 'pop':
-			if number != tmp[0]:
-				DATA_STRUCTURES.remove('Queue')
-				
-
-			if number != tmp[-1]:
-				DATA_STRUCTURES.remove('Stack')
-
-			if tmp and number != min(tmp):
-				DATA_STRUCTURES.remove('PriorityQueue')
-
-			tmp.pop()
+			if tmp:
+				if number != tmp[0]:
+					DATA_STRUCTURES.remove('Queue')
+					
+	
+				if number != tmp[-1]:
+					DATA_STRUCTURES.remove('Stack')
+	
+				if number != min(tmp):
+					DATA_STRUCTURES.remove('PriorityQueue')
+	
+				tmp.pop()
 
 
 
